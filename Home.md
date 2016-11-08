@@ -27,5 +27,7 @@ The following instructions explain how to run an ESGF node as a set of interacti
     * mkdir -p $ESGF_DATA
 
 * Initialize your node configuration: create a self-signed certificate for $ESGF_HOSTNAME and populate the $ESGF_CONFIG directory with initial content.
-  * cd scripts
-  * ./esgf_node_init.sh 
+  * from the scripts/ directory: ./esgf_node_init.sh 
+
+* Optional: pre-download the latest version of all ESGF Docker images. If not done, the images will be pulled down automatically one by one when each service is started.
+  * from the scripts/ directory: ./docker_pull_all.sh
