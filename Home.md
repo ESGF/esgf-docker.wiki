@@ -12,7 +12,8 @@ The following instructions explain how to run an ESGF node as a set of interacti
   * cd esgf-docker
 
 * Define your environment:
-  * on linux: export ESGF_HOSTNAME=`hostname`
+  * on linux: 
+    * export ESGF_HOSTNAME=\`hostname\`
   * on mac: 
     * export ESGF_HOSTNAME=my-node.esgf.org
     * edit /private/etc/hosts and map my-node.esgf.org to the IP of the Docker machine you are using, for example:
