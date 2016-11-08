@@ -47,4 +47,9 @@ The following instructions explain how to run an ESGF node as a set of interacti
   * for example, export ESGF_PASSWORD=abc123
   * from the scripts/ directory: ./change_password.sh
   * restart the ESGF services to make sure everything still works: docker-compose up -d
-  Note that the above operation will change the ESGF password for all modules, except for the password used by the rootAdmin openid to log onto the web (this is by design, so that the two passwords can be different). This last password can be changed through the CoG interface once rootAdmin is logged in.
+  * Note that the above operation will change the ESGF password for all modules, except for the password used by the rootAdmin openid to log onto the web (this is by design, so that the two passwords can be different). This last password can be changed through the CoG interface once rootAdmin is logged in.
+
+* Stop all services, and optionally remove all containers and associated data volumes:
+  * docker-compose stop
+  * optional: docker-compose down
+  * optional: docker volume ls -qf dangling=true | xargs docker volume rm
