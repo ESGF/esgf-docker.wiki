@@ -41,3 +41,10 @@ The following instructions explain how to run an ESGF node as a set of interacti
   * Login with the rootAdmin openid: https://$ESGF_HOSTNAME/esgf-idp/openid/rootAdmin (password: changeit)
   * Access the top-level TDS catalog: http://$ESGF_HOSTNAME/thredds
   * Download one of the test files. You will have to log onto the ORP with the same openid as above.
+
+* Change the ESGF root password. You must first stop the containers, then run a script that picks up the new password from an environment variable. This must be done after the containers have been started at least once, because the initial default password is hard-coded into the postgres image.
+  * from the top-level esgf/ directory: docker-compose stop
+  * for example, export ESGF_PASSWORD=abc123
+  * from the scripts/ directory: ./change_password.sh
+  * restart the ESGF services to make sure everything still works: docker-compose up -d
+  Note that the above operation will change the ESGF password for all modules, except for the password used by the rootAdmin openid to log onto the web (this is by design, so that the two passwords can be different). This last password can be changed through the CoG interface once rootAdmin is logged in.
