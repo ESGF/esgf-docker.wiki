@@ -25,3 +25,7 @@ The following instructions explain how to run an ESGF node as a set of interacti
   * ESGF_DATA must reference the root of the data directory on your host
     * for example: export ESGF_DATA=~/esgf_data
     * mkdir -p $ESGF_DATA
+
+* Initialize your node configuration: create a self-signed certificate for $ESGF_HOSTNAME and populate the $ESGF_CONFIG directory with initial content.
+  * cd scripts
+  * ./esgf_node_init.sh 
