@@ -29,5 +29,15 @@ The following instructions explain how to run an ESGF node as a set of interacti
 * Initialize your node configuration: create a self-signed certificate for $ESGF_HOSTNAME and populate the $ESGF_CONFIG directory with initial content.
   * from the scripts/ directory: ./esgf_node_init.sh 
 
-* Optional: pre-download the latest version of all ESGF Docker images. If not done, the images will be pulled down automatically one by one when each service is started.
+* Optional: pre-download the latest version of all ESGF Docker images. If not done now, the images will be pulled down automatically one by one when each service is started.
   * from the scripts/ directory: ./docker_pull_all.sh
+
+* Start all ESGF services in daemon mode, then look at the combined logs:
+  * from the top-level esgf/ directory: docker-compose up -d
+  * docker-compose logs -f
+
+* Do some testing:
+  * In a browser, access the top-level CoG page for the node: http://$ESGF_HOSTNAME/
+  * Login with the rootAdmin openid: https://$ESGF_HOSTNAME/esgf-idp/openid/rootAdmin (password: changeit)
+  * Access the top-level TDS catalog: http://$ESGF_HOSTNAME/thredds
+  * Download one of the test files. You will have to log onto the ORP with the same openid as above.
