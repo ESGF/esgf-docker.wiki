@@ -37,7 +37,7 @@ The following instructions explain how to run an ESGF node as a set of interacti
   * docker-compose logs -f
 
 * Do some testing:
-  * In a browser, access the top-level CoG page for the node: http://$ESGF_HOSTNAME/
+  * In a browser, access the top-level CoG page for the node: https://$ESGF_HOSTNAME/
   * Login with the rootAdmin openid: https://$ESGF_HOSTNAME/esgf-idp/openid/rootAdmin (password: changeit)
   * Access the top-level TDS catalog: http://$ESGF_HOSTNAME/thredds
   * Download one of the test files. You will have to log onto the ORP with the same openid as above.
