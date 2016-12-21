@@ -7,9 +7,10 @@ A host system with the latest version of Docker Engine installed (at this time, 
 # Quick Start
 The following instructions explain how to run an ESGF node as a set of interacting Docker containers on your host system. Docker Engine must be up and running before proceeding. On MacOSX, you need to perform the following commands within a Docker shell window.
 
-* Clone the current repository, cd to the top-level directory:
+* Clone the current repository, cd to the top-level directory. Checkout the latest stable branch, which is named "vN" (for example, "v1"),
   * git clone https://github.com/ESGF/esgf-docker.git
   * cd esgf-docker
+  * git checkout -b v1 origin/v1
 
 * Define your environment:
   * ESGF_HOSTNAME must reference the Fully Qualified Domain Name of the host where the containers will be running:
@@ -25,6 +26,8 @@ The following instructions explain how to run an ESGF node as a set of interacti
   * ESGF_DATA_DIR must reference the root of the data directory on your host
     * for example: export ESGF_DATA_DIR=~/esgf_data
     * mkdir -p $ESGF_DATA_DIR
+  * ESGF_VERSION is the version of the ESGF/Docker stack to be used, which is recommended to be the latest stable version
+    * for example: export ESGF_VERSION=1.0
 
 * Initialize your node configuration: create a self-signed certificate for $ESGF_HOSTNAME and populate the $ESGF_CONFIG directory with initial content. Note: if gond through these instructions more than one time, make sure you don't have previous containers that were configured with a different version of the certificates. So before re-initializing the node, issue a "docker-compose down" command from the top level esgf-docker/ directory.
   * from the scripts/ directory: 
@@ -32,10 +35,11 @@ The following instructions explain how to run an ESGF node as a set of interacti
     * ls -l $ESGF_CONFIG
 
 * Optional: pre-download the latest version of all ESGF Docker images. If not done now, the images will be pulled down automatically one by one when each service is started.
-  * from the scripts/ directory: ./docker_pull_all.sh
+  * from the scripts/ directory: ./docker_pull_all.sh $ESGF_VERSION
 
 * Start all ESGF services in daemon mode, then look at the combined logs:
   * from the top-level esgf-docker/ directory: docker-compose up -d
+  * docker images (make sure the version of the images matches what you expect from $ESGF_VERSION)
   * docker-compose logs -f
 
 * Do some testing:
