@@ -38,9 +38,10 @@ The following instructions explain how to run an ESGF node as a set of interacti
   * from the scripts/ directory: ./docker_pull_all.sh $ESGF_VERSION
 
 * Start all ESGF services in daemon mode, then look at the combined logs:
-  * from the top-level esgf-docker/ directory: docker-compose up -d
   * docker images (make sure the version of the images matches what you expect from $ESGF_VERSION)
-  * docker-compose logs -f
+  * from the top-level esgf-docker/ directory:
+    *  docker-compose up -d
+    * docker-compose logs -f
 
 * Do some testing:
   * In a browser, access the top-level CoG page for the node: https://$ESGF_HOSTNAME/
