@@ -18,7 +18,7 @@ The following instructions explain how to run an ESGF node as a set of interacti
       * export ESGF_HOSTNAME=\`hostname\`
     * on mac - choose a custom host name, and bind it to the current IP address of the Mac, for example: 
       * export ESGF_HOSTNAME=my-node.esgf.org
-      * edit /private/etc/hosts and map my-node.esgf.org to current Mac IP address (which you can find from the Control Panel - Network Settings), for example:
+      * edit /private/etc/hosts and map my-node.esgf.org to the current Mac IP address (which you can find from the Control Panel - Network Settings), for example:
       192.168.0.5 my-node.esgf.org
   * ESGF_CONFIG must reference a directory on the host system that will store all the site-specific configuration:
     * for example: export ESGF_CONFIG=~/esgf_config
