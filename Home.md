@@ -7,10 +7,11 @@ A host system with the latest version of Docker Engine installed (at this time, 
 # Quick Start
 The following instructions explain how to run an ESGF node as a set of interacting Docker containers on your host system. Docker Engine must be up and running before proceeding. 
 
-* Clone the current repository, cd to the top-level directory. Checkout the latest stable branch, which is named "vN" (for example, "v1"),
+* Clone the current repository, cd to the top-level directory. Checkout the latest stable branch, which is named "vN.M" (for example, "v1.1"),
   * git clone https://github.com/ESGF/esgf-docker.git
   * cd esgf-docker
-  * git checkout -b v1 origin/v1
+  * git tag -l
+  * git checkout -b v1.1 origin/v1.1
 
 * Define your environment:
   * ESGF_HOSTNAME must reference the Fully Qualified Domain Name of the host where the containers will be running:
