@@ -43,7 +43,7 @@ The following instructions explain how to run an ESGF node as a set of interacti
 * Optional: pre-download the latest version of all ESGF Docker images. If not done now, the images will be pulled down automatically one by one when each service is started. Note that downloading or pre-downloading all the images (which amount to several GBs) may take a considerable time, depending on your internet connection.
   * from the scripts/ directory: ./docker_pull_all.sh $ESGF_VERSION
 
-* Start all ESGF services in daemon mode, then look at the combined logs:
+* Start all ESGF services in daemon mode, then look at the combined logs. Even if the images have been pre-download, starting all the services the first time may take a few minutes as the host system is allocating memory, disk space, and initializing each service.
   * if you have pre-downloaded the images, issue: 'docker images' to make sure the version of the images matches what you expect from $ESGF_VERSION
   * from the top-level esgf-docker/ directory:
     *  docker-compose up -d
