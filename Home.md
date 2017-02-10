@@ -38,7 +38,7 @@ The following instructions explain how to run an ESGF node as a set of interacti
   * Note: if you are going through these instructions more than one time, make sure you don't have previous containers that were configured with a different version of the certificates. So before re-initializing the node, issue a "docker-compose down" command from the top level esgf-docker/ directory. It might be also useful to remove all previously created volumes:
     * docker-compose down (or: docker rm $(docker ps -a -q))
     * docker volume ls -qf dangling=true | xargs docker volume rm
-  * Note: it's been noticed that the Docker engine on a mac might not track time correctly if the mac goes into sleep mode, which may cause problems with the validity of the certificates. To bypass this issue, restart the Docker engine after generating the certificates.
+  * Note: it's been observed that the Docker engine on a mac might not track time correctly if the mac goes into sleep mode, which may cause problems with the validity of the certificates. To bypass this issue, restart the Docker engine after generating the certificates.
 
 * Optional: pre-download the latest version of all ESGF Docker images. If not done now, the images will be pulled down automatically one by one when each service is started.
   * from the scripts/ directory: ./docker_pull_all.sh $ESGF_VERSION
