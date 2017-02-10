@@ -25,10 +25,11 @@ The following instructions explain how to run an ESGF node as a set of interacti
     * for example: export ESGF_CONFIG=~/esgf_config
     * mkdir -p $ESGF_CONFIG
   * ESGF_DATA_DIR must reference the root of the data directory on your host
-    * for example: export ESGF_DATA_DIR=~/esgf_data
+    * for example on linux: export ESGF_DATA_DIR=/esgf/data
+    * for example on mac: export ESGF_DATA_DIR= ~/esgf_data (since on a mac the Docker engine only has access to the filesystem under the user home directory) 
     * mkdir -p $ESGF_DATA_DIR
   * ESGF_VERSION is the version of the ESGF/Docker stack to be used, which is recommended to be the latest stable version
-    * for example: export ESGF_VERSION=1.0
+    * for example: export ESGF_VERSION=1.1
 
 * Initialize your node configuration: create a self-signed certificate for $ESGF_HOSTNAME and populate the $ESGF_CONFIG directory with initial content. Note: if gond through these instructions more than one time, make sure you don't have previous containers that were configured with a different version of the certificates. So before re-initializing the node, issue a "docker-compose down" command from the top level esgf-docker/ directory.
   * from the scripts/ directory: 
