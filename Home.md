@@ -40,11 +40,11 @@ The following instructions explain how to run an ESGF node as a set of interacti
     * docker volume ls -qf dangling=true | xargs docker volume rm
   * Note: it's been observed that the Docker engine on a mac might not track time correctly if the mac goes into sleep mode, which may cause problems with the validity of the certificates. To bypass this issue, restart the Docker engine after generating the certificates.
 
-* Optional: pre-download the latest version of all ESGF Docker images. If not done now, the images will be pulled down automatically one by one when each service is started.
+* Optional: pre-download the latest version of all ESGF Docker images. If not done now, the images will be pulled down automatically one by one when each service is started. Note that downloading or pre-downloading all the images (which amount to several GBs) may take a considerable time, depending on your internet connection.
   * from the scripts/ directory: ./docker_pull_all.sh $ESGF_VERSION
 
 * Start all ESGF services in daemon mode, then look at the combined logs:
-  * docker images (make sure the version of the images matches what you expect from $ESGF_VERSION)
+  * if you have pre-downloaded the images, issue: 'docker images' to make sure the version of the images matches what you expect from $ESGF_VERSION
   * from the top-level esgf-docker/ directory:
     *  docker-compose up -d
     * docker-compose logs -f
