@@ -26,7 +26,7 @@ The following instructions explain how to run an ESGF node as a set of interacti
       * set ESGF_HOSTNAME. E.g. `export ESGF_HOSTNAME=my-esgf-node`
       * create a docker-machine with a name that matches a chosen ESGF_HOSTNAME. E.g. `docker-machine create --driver virtualbox my-esgf-node`
       * determine the IP address of the new docker-machine `docker-machine ip my-esgf-node`
-      * edit `/private/etc/hosts` and map my-esgf-node to the docker-machine ip address
+      * edit `/private/etc/hosts` and map `my-esgf-node` to the docker-machine ip address. E.g. `192.168.99.101  my-esgf-node`
       * make sure to run `eval $(docker-machine env my-esgf-node)` to ensure your docker commands use the new docker-machine and not the default.
   * ESGF_CONFIG must reference a directory on the host system that will store all the site-specific configuration:
     * for example: export ESGF_CONFIG=~/esgf_config
