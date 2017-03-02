@@ -15,7 +15,7 @@ Also, the postgres database must be initialized with the list of models, experim
 
 (this step must actually be repeated any time that file changes).
 
-The test file to be published should already be present at the location: /esg/data/test/sftlf.nc . If not, it can be downloaded as:
+The test file to be published should already be present at the location: /esg/data/test/sftlf.nc. If not, it can be downloaded as:
 * mkdir -p /esg/data/test
 * cd /esg/data/test
 * wget -O sftlf.nc http://distrib-coffee.ipsl.jussieu.fr/pub/esgf/dist/externals/sftlf.nc
@@ -28,4 +28,6 @@ Generate the mapfile listing the dataset and files to be published:
 * ls -l test.test.map
 
 # Step 2
-
+Publish to the postgres database:
+* esgpublish --project test --map test.test.map --service fileservice
+* esglist_datasets test
