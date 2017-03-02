@@ -22,19 +22,19 @@ The test file to be published should already be present at the location: /esg/da
 
 # Step 1
 Generate the mapfile listing the dataset and files to be published:
-* cd /esg/config/esgcet
-* source ${CDAT_HOME}/bin/activate esgf-pub
-* esgprep mapfile --project test /esg/data/test
+* **cd /esg/config/esgcet**
+* **source ${CDAT_HOME}/bin/activate esgf-pub**
+* **esgprep mapfile --project test /esg/data/test**
 * ls -l test.test.map
 
 # Step 2
 Publish to the postgres database:
-* esgpublish --project test --map test.test.map --service fileservice
+* **esgpublish --project test --map test.test.map --service fileservice**
 * esglist_datasets test
 
 # Step 3
 Publish to the TDS:
-* esgpublish --project test --map test.test.map --service fileservice --noscan --thredds
+* **esgpublish --project test --map test.test.map --service fileservice --noscan --thredds**
 
 Note: this operation will use the credentials contained in the esg.ini file to invoke the TDS re-initialization URL:
 * https://my-node.esgf.org:8443/thredds/admin/debug?Catalogs/reinit
@@ -66,7 +66,7 @@ and insert the following policy statement (as XML):
 
 At this point, you can issue the publishing command:
 
-* esgpublish --project test --map test.test.map --service fileservice --noscan --publish
+* **esgpublish --project test --map test.test.map --service fileservice --noscan --publish**
 
 After about a minute, the dataset and file should be returned when querying the "slave" Solr index:
 
