@@ -43,5 +43,7 @@ After the operation completes, the file should be accessible starting from the T
 * http://my-node.esgf.org/thredds/catalog/catalog.html
 and downloadable using any openid, password combination that is trusted by the data-node. The authorization required for downloading the file is specified in the access policy file:
 * /esg/config/esgf_policies_local.xml
+
 as:
+
 * policy resource=".*test.*" attribute_type="AUTH_ONLY" attribute_value="" action="Read"
