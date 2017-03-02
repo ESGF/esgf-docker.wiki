@@ -41,7 +41,9 @@ Note: this operation will use the credentials contained in the esg.ini file to i
 
 After the operation completes, the file should be accessible starting from the TDS main catalog page:
 * http://my-node.esgf.org/thredds/catalog/catalog.html
+
 and downloadable using any openid, password combination that is trusted by the data-node. The authorization required for downloading the file is specified in the access policy file:
+
 * /esg/config/esgf_policies_local.xml
 
 as:
