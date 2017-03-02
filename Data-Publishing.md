@@ -1,5 +1,6 @@
 # Description
 This page instructs on how to use the esgf-publisher Python client to publish a sample dataset and file to the ESGF data node running as a Docker container. These instructions are meant to be executed inside the data node container:
+* docker-compose up
 * docker exec -it -u 0 data-node /bin/bash
 
 # One-Time Setup
