@@ -64,3 +64,15 @@ and insert the following policy statement (as XML):
 
 * policy resource=".*test.*" attribute_type="ANY" attribute_value="" action="Write"
 
+At this point, you can issue the publishing command:
+
+* esgpublish --project test --map test.test.map --service fileservice --noscan --publish
+
+After about a minute, the dataset and file should be returned when querying the "slave" Solr index:
+
+* http://my-node.esgf.org/solr/#/datasets/query
+* http://my-node.esgf.org/solr/#/files/query
+
+Additionally, they should be returned when initiating a search from the CoG user interface, if the project has searching enabled:
+
+* https://my-node.esgf.org/search/testproject/
