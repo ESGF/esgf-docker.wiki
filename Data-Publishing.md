@@ -46,6 +46,21 @@ and downloadable using any openid, password combination that is trusted by the d
 
 * /esg/config/esgf_policies_local.xml
 
-as:
+as an XML statement of the form:
 
 * policy resource=".*test.*" attribute_type="AUTH_ONLY" attribute_value="" action="Read"
+
+# Step 4
+Publish to Solr.
+Note: this step cannot be properly completed until the ESGF/Docker data stack contains a MyProxy server (or other substitute) that is able to issue short term X509 certificates for users managed by the identity provider container. In the meantime, the following workarounds can be adopted.
+
+Obtain a short-term X509 certificate from any other trusted ESGF identity provider, and copy into the data-node container in the location referenced by the file esg.ini:
+* cp certificate-file /root/.globus/certificate-file
+
+Disable specific authorization for publishing test data, requiring only the availability of an X509 certificate. Edit the file:
+* /esg/config/esgf_policies_local.xml
+
+and insert the following policy statement (as XML):
+
+* policy resource=".*test.*" attribute_type="ANY" attribute_value="" action="Write"
+
