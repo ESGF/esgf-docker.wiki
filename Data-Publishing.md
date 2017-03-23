@@ -6,8 +6,8 @@ This page instructs on how to use the esgf-publisher Python client to publish a 
 # One-Time Setup
 
 When it is first initialized, the TDS main catalog contains references to its internal test datasets. This catalog must be replaced with the standard ESGF main catalog (which is mounted onto the container as part of the Docker distribution):
-* cd /esg/content/thredds
-* mv catalog.xml-esgf catalog.xml
+* `cd /esg/content/thredds`
+* `mv catalog.xml-esgcet catalog.xml`
 
 Also, the postgres database must be initialized with the list of models, experiments found in the file esgcet_models_table.xml:
 * cd /esg/config/esgcet
