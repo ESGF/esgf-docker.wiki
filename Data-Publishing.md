@@ -10,16 +10,16 @@ When it is first initialized, the TDS main catalog contains references to its in
 * `mv catalog.xml-esgcet catalog.xml`
 
 Also, the postgres database must be initialized with the list of models, experiments found in the file esgcet_models_table.xml:
-* cd /esg/config/esgcet
-* source ${CDAT_HOME}/bin/activate esgf-pub
-* esginitialize -c
+* `cd /esg/config/esgcet`
+* `source ${CDAT_HOME}/bin/activate esgf-pub`
+* `esginitialize -c`
 
 (this step must actually be repeated any time that file changes).
 
 The test file to be published should already be present at the location: /esg/data/test/sftlf.nc. If not, it can be downloaded as:
-* mkdir -p /esg/data/test
-* cd /esg/data/test
-* wget -O sftlf.nc http://distrib-coffee.ipsl.jussieu.fr/pub/esgf/dist/externals/sftlf.nc
+* `mkdir -p /esg/data/test`
+* `cd /esg/data/test`
+* `wget -O sftlf.nc http://distrib-coffee.ipsl.jussieu.fr/pub/esgf/dist/externals/sftlf.nc`
 
 # Step 1
 Generate the mapfile listing the dataset and files to be published:
@@ -63,7 +63,7 @@ Disable specific authorization for publishing test data, requiring only the avai
 
 and insert the following policy statement (as XML):
 
-* policy resource=".*test.*" attribute_type="ANY" attribute_value="" action="Write"
+* `<policy resource=".*test.*" attribute_type="ANY" attribute_value="" action="Write"/>`
 
 At this point, you can issue the publishing command:
 
