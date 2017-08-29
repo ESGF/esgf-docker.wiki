@@ -24,4 +24,12 @@ Each ESGF/Docker release must consist of images with the same version. The follo
 
 # Directory structure
 
+In order to promote conformity and easy of development, each ESGF/Docker image should be built from a directory that conforms to the following directory structure:
+
+* Dockerfile : Docker build file
+* conf/ : image configuration files (for supervisor or the application)
+* scripts/ : scripts necessary to perform initialization of other application tasks (for example, create a Solr shard)
+
+Deployment files that span several services, such as docker-compose and docker-stack files, are (for now) stored in the top-level directory of this repository.
+
 # Supervisor
