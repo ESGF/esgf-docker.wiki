@@ -14,11 +14,10 @@ The current version of the ESGF image hierarchy is shown in the figure below.
 
 For maximum flexibility, and conforming to the "micro-services" architecture, each ESGF image should contain only one service, interacting with the other ESGF services through publicly exposed endpoints. In some cases though a set of services must be co-located as they cannot function without each other, in which case they should be built into the same image (see for example the esgf-data-node image).
 
-
-
 # Image Versioning
 
 
 
-
 # Directory structure
+
+# Supervisor
