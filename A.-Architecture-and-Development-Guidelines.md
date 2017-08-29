@@ -22,7 +22,7 @@ Each ESGF/Docker release must consist of images with the same version. The follo
 * The "master" branch (which builds ":latest" images) is reserved for deployment testing before a release takes place
 * When a release is finalized, fully tested and ready for deployment at all operational sites, a new branch is created with the name of the release, from which the final images for that release are built (for example, ":v1.3"). Once the images are built, this branch should never be changed again. If a bug needs to be fixed, a new branch (for example, ":v1.3.1") should be created from the previous one.
 
-# Directory structure
+# Directory Structure
 
 In order to promote conformity and easy of development, each ESGF/Docker image should be built from a directory that conforms to the following directory structure:
 
@@ -39,6 +39,17 @@ ESGF images should use the Python program "Supervisor" to start and monitor serv
 * Ability to add services to the startup pool by simply dropping configuration files in a standard location.
 * Ability to start/stop/restart entire group of services (for example, all Solr shards at once).
 
-# Site-specific configuration
+# Site-Specific Configuration
 
 ESGF/Docker images must not contain any site-specific files or configuration, such as SSL certificates, hostnames, passwords etc. At this time, all site-specific configuration is stored in a directory tree rooted at $ESGF_CONFIG/, which is cross-mounted as a shared volume on on all containers. In the future, the site-specific configuration might be "pushed" to the containers via other means.
+
+* Persistent Data
+
+ESGF services access data that must be persisted across container restarts or upgrades. Examples of these data include:
+
+* Postgres database content
+* TDS catalogs
+* Solr indexes
+* CoG site media
+
+These data must either be located on shared host directories that are cross-mounted to all containers, or inside named data volumes (which are managed by Docker outside of the container lifecycle). The can not be located inside the Docker containers as they would be lost during upgrades.
