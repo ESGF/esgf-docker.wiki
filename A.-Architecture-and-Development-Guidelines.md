@@ -33,3 +33,11 @@ In order to promote conformity and easy of development, each ESGF/Docker image s
 Deployment files that span several services, such as docker-compose and docker-stack files, are (for now) stored in the top-level directory of this repository.
 
 # Supervisor
+
+ESGF images should use the Python program "Supervisor" to start and monitor services inside a Docker container. Benefits of using Supervisor include:
+* Common instructions for starting/stopping/restarting each service from inside each container.
+* Ability to add services to the startup pool by simply dropping configuration files in a standard location.
+* Ability to start/stop/restart entire group of services (for example, all Solr shards at once).
+
+# Site-specific configuration
+
