@@ -41,3 +41,4 @@ ESGF images should use the Python program "Supervisor" to start and monitor serv
 
 # Site-specific configuration
 
+ESGF/Docker images must not contain any site-specific files or configuration, such as SSL certificates, hostnames, passwords etc. At this time, all site-specific configuration is stored in a directory tree rooted at $ESGF_CONFIG/, which is cross-mounted as a shared volume on on all containers. In the future, the site-specific configuration might be "pushed" to the containers via other means.
