@@ -39,11 +39,18 @@ ESGF images should use the Python program "Supervisor" to start and monitor serv
 * Ability to add services to the startup pool by simply dropping configuration files in a standard location.
 * Ability to start/stop/restart entire group of services (for example, all Solr shards at once).
 
+# Container Initialization
+
+In some cases, it is necessary to execute some initialization tasks when a container first start, or when it is re-started.
+In this case, the container services should be started through a docker-entrypoint.sh script which:
+* First performs all required initialization.
+* The starts Supervisor in non-daemion mode (to keep the container running). 
+
 # Site-Specific Configuration
 
 ESGF/Docker images must not contain any site-specific files or configuration, such as SSL certificates, hostnames, passwords etc. At this time, all site-specific configuration is stored in a directory tree rooted at $ESGF_CONFIG/, which is cross-mounted as a shared volume on on all containers. In the future, the site-specific configuration might be "pushed" to the containers via other means.
 
-* Persistent Data
+# Persistent Data
 
 ESGF services access data that must be persisted across container restarts or upgrades. Examples of these data include:
 
