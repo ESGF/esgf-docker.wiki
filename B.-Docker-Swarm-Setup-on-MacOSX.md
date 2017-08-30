@@ -34,3 +34,6 @@ This page instructs on how to setup a Docker Swarm on a single MacOSX system. Th
   * docker node update --label-add esgf_data_node=true node5
   * docker node update --label-add esgf_solr_node=true node6
 
+* Associate the IP address of the Swarm manager node (or any other node, actually...) to the hostname you intend to use to access the ESGF services (for example, ESGF_HOSTNAME=my-node.esgf.org):
+  * sudo vi /private/etc/hosts
+  * 192.168.99.100 my-node.esgf.org
