@@ -22,7 +22,15 @@ This page instructs on how to setup a Docker Swarm on a single MacOSX system. Th
   * eval $(docker-machine env node2)
   * docker swarm join --token SWMTKN-1-0di7dn7qutbknirl9zrx2dodxwz7mj7ax708cf6fjtslorsypb-3fp4nrsg79ufrcxna93yk4l8o 192.168.99.100:2377
   
-  Replace the last command with the output from the "docker swarm init..." command issued on the Swarm manager. Repeat this process for all nodes in the Swarm. Finally, list all nodes in the Swarn:
+  Replace the last command with the output from the "docker swarm init..." command issued on the Swarm manager. Repeat this process on Worker nodes in the Swarm. Finally, list all nodes in the Swarm:
   * docker node ls
 
-* Assign metadata tags
+* Back on the Swarm manager, assign metadata tags to all nodes in the Swarm to define where the different ESGF container/services will be placed. For example, on a 6-nodes Swarm:
+  * eval $(docker-machine env node1)
+  * docker node update --label-add esgf_front_node=true node1
+  * docker node update --label-add esgf_db_node=true node2
+  * docker node update --label-add esgf_index_node=true node3
+  * docker node update --label-add esgf_idp_node=true node4
+  * docker node update --label-add esgf_data_node=true node5
+  * docker node update --label-add esgf_solr_node=true node6
+
