@@ -14,6 +14,15 @@ This page instructs on how to setup a Docker Swarm on a single MacOSX system. Th
 * List the VMs to identify their IP addresses:
   * docker-machine ls
 
-* Select one of the nodes to be the Swarm leader, "connect" to it, and initialize the Swarm, using its IP address (in what follows, we use IP_MANAGER_ADDRESS=192.168.99.100):
+* Select one of the nodes to be the Swarm leader, "connect" to it, and initialize the Swarm, using its IP address (in what follows, we use IP_MANAGER_ADDRESS=192.168.99.100). Save the output of the last command, since it will be needed on the other nodes to join the swarm.
   * eval $(docker-machine env node1)
   * docker swarm init --advertise-addr 192.168.99.100
+
+* Make the other VMs join the swarm, one at a time. For example, on node2:
+  * eval $(docker-machine env node2)
+  * docker swarm join --token SWMTKN-1-0di7dn7qutbknirl9zrx2dodxwz7mj7ax708cf6fjtslorsypb-3fp4nrsg79ufrcxna93yk4l8o 192.168.99.100:2377
+  
+  Replace the last command with the output from the "docker swarm init..." command issued on the Swarm manager. Repeat this process for all nodes in the Swarm. Finally, list all nodes in the Swarn:
+  * docker node ls
+
+* Assign metadata tags
