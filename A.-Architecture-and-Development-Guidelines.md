@@ -22,8 +22,8 @@ Each ESGF/Docker release must consist of images with the same version. The follo
 * The "master" branch (which builds ":latest" images) is reserved for deployment testing before a release takes place
 * When a release is finalized, fully tested and ready for deployment at all operational sites, a new branch is created with the name of the release, from which the final images for that release are built (for example, ":v1.3"). Once the images are built, this branch should never be changed again. If a bug needs to be fixed, a new branch (for example, ":v1.3.1") should be created from the previous one.
 
-Note: for example, the following one-line command can be used on Mac OSX to change the image version in all Dockerfiles from "devel" to "v1.2":
-* sed -i '' 's/:devel/:v1.2/g' */Dockerfile
+Note: for example, the following one-line command can be used on Mac OSX to change the image version in all Dockerfiles from "devel" to "1.2":
+* sed -i '' 's/:devel/:1.2/g' */Dockerfile
 
 # Directory Structure
 
